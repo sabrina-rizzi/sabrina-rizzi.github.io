@@ -1,0 +1,7 @@
+@use "../styles/abstracts/variables" as *;
+@use "../styles/abstracts/mixins" as *;
+
+// Pulsante verso la pagina completa, sotto ogni assaggio della home.
+.more {
+  margin-top: $space-lg;
+}

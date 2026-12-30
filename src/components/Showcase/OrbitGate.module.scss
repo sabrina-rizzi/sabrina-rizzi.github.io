@@ -1,0 +1,125 @@
+@use "../../styles/abstracts/variables" as *;
+
+// Le posizioni le scrive orbitEngine.ts: tutto parte dall'angolo in alto a
+// sinistra e viene spostato con transform, che il browser anima senza
+// ricalcolare la pagina.
+.gate {
+  position: absolute;
+  inset: 0;
+  z-index: 3; // sopra la rotonda, che compare dietro durante l'ingresso
+  overflow: hidden;
+
+  &[data-hot] {
+    cursor: pointer;
+  }
+}
+
+// display: contents: il div raggruppa in React ma per il CSS non esiste.
+.group {
+  display: contents;
+}
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// Ordine dal fondo: disegno lontano, immagini lontane (5), parole (20),
+// disegno vicino (40), immagini vicine (45-55), etichette.
+.back {
+  z-index: 1;
+}
+
+.front {
+  z-index: 40;
+}
+
+.word,
+.meta,
+.name,
+.shot {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+// Finché il motore non è pronto le parole non hanno posizione: trasparenti.
+// Non "visibility: hidden", che le toglierebbe anche dal giro del tasto Tab.
+.gate:not([data-ready]) .group > * {
+  opacity: 0;
+}
+
+.word {
+  z-index: 20;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--word);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color $duration-slow $ease-out;
+  will-change: transform;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: $radius-sm;
+  }
+}
+
+// Maschera: la parola sale da sotto e il bordo la taglia.
+.mask {
+  display: block;
+  overflow: clip;
+
+  i {
+    display: block;
+    font-style: normal;
+  }
+}
+
+.gate[data-hot="projects"] .word[data-group="projects"],
+.gate[data-hot="contributions"] .word[data-group="contributions"] {
+  color: var(--accent);
+}
+
+.meta,
+.name {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  pointer-events: none;
+}
+
+.meta {
+  z-index: 70;
+  padding: $space-3xs $space-xs;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.name {
+  z-index: 60;
+  // I titoli lunghi vanno a capo invece di essere tagliati: "balance"
+  // divide le righe in modo che siano lunghe più o meno uguali.
+  width: max-content;
+  max-width: 24rem;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.shot {
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform, clip-path;
+}

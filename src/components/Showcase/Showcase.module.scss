@@ -1,0 +1,50 @@
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/abstracts/mixins" as *;
+
+// Altezza dell'header (4.5rem + 1px di bordo), come nell'hero.
+$header-height: calc(4.5rem + 1px);
+
+.stage {
+  display: none;
+
+  // Riempie lo schermo sotto l'header: la pagina è tutta qui.
+  @include immersive {
+    display: block;
+    position: relative;
+    height: calc(100svh - #{$header-height});
+    overflow: hidden;
+  }
+}
+
+.switch {
+  position: absolute;
+  left: $space-lg;
+  top: $space-sm;
+  z-index: 5;
+  display: flex;
+  gap: $space-2xs;
+}
+
+.pill {
+  padding: $space-2xs $space-sm;
+  border: 1px solid var(--border-strong);
+  border-radius: $radius-pill;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition:
+    color $duration $ease-out,
+    border-color $duration $ease-out;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}

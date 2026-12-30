@@ -1,0 +1,28 @@
+@use "../../styles/abstracts/variables" as *;
+
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-pill;
+  border: 1px solid var(--border-strong);
+  background: transparent; // prende il colore della barra, in ogni tema
+  color: var(--text);
+  font-size: var(--text-lg);
+  line-height: 1;
+  transition:
+    color $duration-fast $ease-out,
+    border-color $duration-fast $ease-out,
+    transform $duration-fast $ease-out;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

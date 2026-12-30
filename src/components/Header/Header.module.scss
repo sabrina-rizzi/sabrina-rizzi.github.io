@@ -1,0 +1,91 @@
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/abstracts/mixins" as *;
+
+// "sticky": l'header scorre con la pagina finché tocca il bordo alto,
+// poi resta incollato lì.
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--_theme-fade, 0s) linear;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  min-height: 4.5rem;
+}
+
+// Logo + nome.
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+// Il nome si comporta come le voci del menu: all'hover diventa accento e
+// sotto cresce la "corsia". Così si capisce che è un link.
+.brandName {
+  position: relative;
+  padding-block: $space-3xs;
+  font-size: var(--text-base);
+  color: var(--text);
+  white-space: nowrap;
+  transition: color $duration-fast $ease-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $duration $ease-out;
+  }
+}
+
+.brand:hover .brandName,
+.brand:focus-visible .brandName {
+  color: var(--accent);
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+// Mobile first: la nav in riga è nascosta, compare da md in su.
+.nav {
+  display: none;
+
+  @include from(md) {
+    display: block;
+  }
+}
+
+.navList {
+  display: flex;
+  gap: $space-lg;
+}
+
+// "01" piccolo prima del nome della pagina.
+.navNumber {
+  margin-right: 0.5em;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+}

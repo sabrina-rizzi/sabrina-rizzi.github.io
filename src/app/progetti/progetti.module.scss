@@ -1,0 +1,39 @@
+@use "../../styles/abstracts/variables" as *;
+@use "../../styles/abstracts/mixins" as *;
+
+// Nascosto alla vista, ma letto da screen reader e motori di ricerca.
+.srOnly {
+  @include visually-hidden;
+}
+
+// Le liste: su telefono, con "riduci movimento" o senza JavaScript. Dove
+// c'è la vetrina sono nascoste, perché mostrerebbero le stesse cose.
+.lists {
+  @include immersive {
+    display: none;
+  }
+}
+
+// Rimando in fondo a ogni elenco: frase e pulsante VICINI (si leggono
+// come una cosa sola), allineati alla colonna dei titoli dell'elenco.
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+  margin-top: $space-lg;
+
+  @include from(md) {
+    // 4rem (colonna del numero) + lo spazio tra le colonne dell'elenco
+    margin-left: calc(4rem + #{$space-lg});
+  }
+}
+
+.moreText {
+  max-width: 44ch;
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}

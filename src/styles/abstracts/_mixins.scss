@@ -1,0 +1,126 @@
+// ===================================================================
+//  MIXIN — blocchi di regole riutilizzabili (@include per inserirli).
+// ===================================================================
+
+@use "sass:map";
+@use "variables" as *;
+
+// --- Media query mobile-first ---
+// Uso:  @include from(md) { ... }  ->  @media (min-width: 768px) { ... }
+@mixin from($name) {
+  $value: map.get($breakpoints, $name);
+  @if $value == null {
+    @error "Breakpoint '#{$name}' inesistente. Validi: #{map.keys($breakpoints)}.";
+  }
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+// --- Dove c'è la vetrina animata (orbite e rotonda) ---
+// Schermo abbastanza grande, movimento consentito e JavaScript attivo
+// (data-js lo mette lo script in layout.tsx). Altrove restano le liste.
+// Vetrina e liste usano lo STESSO mixin: così ce n'è sempre una sola.
+@mixin immersive {
+  @media (min-width: 768px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) & {
+      @content;
+    }
+  }
+}
+
+// --- Contenitore centrato ---
+@mixin container {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $container-pad;
+
+  // Margini laterali stretti: il contenuto respira in larghezza
+  // (taglio editoriale), e si allargano solo sugli schermi grandi.
+  @include from(md) {
+    padding-inline: $space-md;
+  }
+
+  @include from(xl) {
+    padding-inline: $space-lg;
+  }
+}
+
+// --- Nascondi visivamente ma lascia leggibile agli screen reader ---
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ===================================================================
+//  TEMI — i token semantici (i "ruoli" del colore).
+//  Ogni coppia testo/sfondo è verificata sul contrasto WCAG AA (>= 4.5:1);
+//  il rapporto misurato sullo sfondo --bg è annotato accanto.
+//
+//  Regole della palette "Notte e gazzetta":
+//  - lo sfondo è un blu notte (scuro) o il rosa della carta da gazzetta
+//    (chiaro); il testo prende il colore di sfondo dell'altro tema;
+//  - --accent è il colore elettrico: giallo sullo scuro, blu sul chiaro
+//    (numeri, etichette, hover, focus, bottoni pieni);
+//  - --accent-2 è un blu più tenue, SOLO per i disegni: orbite e pianeti.
+// ===================================================================
+
+// --- TEMA SCURO "Notte" — è il tema PREDEFINITO ---
+@mixin theme-dark {
+  --bg:            #070b2b;
+  --surface:       #11163d;
+  --surface-2:     #1b214f;
+  --text:          #fff3ee; // 17.7:1
+  --text-muted:    #b3b0d2; //  9.2:1
+  --primary:       #f4ff3a; // 17.6:1
+  --on-primary:    #070b2b; // testo sopra --primary e --accent
+  --primary-hover:    #2a3cff; // bottone pieno sotto il mouse: il blu del tema chiaro
+  --on-primary-hover: #ffffff; // 6.6:1
+  --accent:        #f4ff3a; // 17.6:1
+  --accent-2:      #5b75ff;
+  --border:        #272c5e;
+  --border-strong: #4a5090;
+  --focus:         #f4ff3a;
+
+  --success: #8fe0a8;
+  --danger:  #ff9a86;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+// --- TEMA CHIARO "Gazzetta" — alternativa, dall'interruttore ---
+@mixin theme-light {
+  --bg:            #ffeeea;
+  --surface:       #fffaf8;
+  --surface-2:     #f9ddd7;
+  --text:          #070b2b; // 17.1:1
+  --text-muted:    #5c4f66; //  6.8:1
+  --primary:       #2a3cff; //  5.9:1
+  --on-primary:    #ffffff; // testo sopra --primary e --accent (6.6:1)
+  --primary-hover:    #070b2b; // bottone pieno sotto il mouse: blu notte
+  --on-primary-hover: #ffeeea; // 17.1:1
+  --accent:        #2a3cff; //  5.9:1
+  --accent-2:      #8d97ff;
+  --border:        #f0d2cb;
+  --border-strong: #d3aaa1;
+  --focus:         #2a3cff;
+
+  --success: #1f6b3c;
+  --danger:  #b3231d;
+
+  --shadow-sm: 0 1px 2px rgba(7, 11, 43, 0.08);
+  --shadow-md: 0 10px 30px rgba(7, 11, 43, 0.12);
+
+  color-scheme: light;
+}

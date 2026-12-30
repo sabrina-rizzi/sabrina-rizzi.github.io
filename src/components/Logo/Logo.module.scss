@@ -1,0 +1,64 @@
+.logo {
+  display: block;
+  width: 3.875rem; // 62px: una unità del disegno = un pixel
+  height: auto;
+  flex-shrink: 0;
+}
+
+.s {
+  fill: var(--text);
+}
+
+.r {
+  fill: var(--accent);
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 1;
+}
+
+// La metà lontana è più tenue.
+.back {
+  opacity: 0.45;
+}
+
+// offset-path: la strada; offset-distance: a che punto del giro si è.
+// Il percorso è l'ellisse di Logo.tsx (raggi 27 e 10).
+.planet {
+  offset-path: path("M 27 0 A 27 10 0 0 1 -27 0 A 27 10 0 0 1 27 0 Z");
+  offset-rotate: 0deg;
+  offset-distance: calc(var(--start) * 100%);
+  fill: var(--accent);
+
+  // Con "riduci movimento" i pianeti restano fermi al loro posto.
+  @media (prefers-reduced-motion: no-preference) {
+    animation: orbit 16s linear infinite;
+    // Un ritardo negativo fa partire l'animazione già a metà strada.
+    animation-delay: calc(var(--start) * -16s);
+  }
+}
+
+.first {
+  --start: 0.36;
+}
+
+.second {
+  --start: 0.68;
+  fill: var(--accent-2);
+}
+
+.third {
+  --start: 0.94;
+}
+
+@keyframes orbit {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}

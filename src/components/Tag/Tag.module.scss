@@ -1,0 +1,34 @@
+@use "../../styles/abstracts/variables" as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-3xs $space-sm;
+  border-radius: $radius-pill;
+  border: 1px solid var(--border-strong);
+  background: transparent; // prende il colore della pagina, in ogni tema
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    border-color $duration $ease-out,
+    color $duration $ease-out,
+    transform $duration $ease-out;
+
+  // Al passaggio del mouse il tag si "accende": bordo accento, testo
+  // chiaro, sale di 2px. Effetto leggero apposta: il tag non è cliccabile,
+  // e un effetto forte (come la macchia dei pulsanti) lo farebbe sembrare.
+  &:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  // Chi ha chiesto meno animazioni vede solo il cambio di colore.
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
