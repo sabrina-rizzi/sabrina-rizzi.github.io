@@ -23,6 +23,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "sass": "^1.108.1",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }
