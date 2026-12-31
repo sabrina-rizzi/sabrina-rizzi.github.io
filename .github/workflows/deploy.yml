@@ -44,7 +44,7 @@ jobs:
       # personalizzato). Lo passiamo a Next come PAGES_BASE_PATH.
       - name: Configura Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Installa le dipendenze
         run: npm ci
